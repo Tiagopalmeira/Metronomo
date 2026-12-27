@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "metronomo-da-banda",
+  "name": "metronomo",
   "main": "src/servidor.js",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,

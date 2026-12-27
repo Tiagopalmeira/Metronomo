@@ -55,9 +55,118 @@ input[type=text]{width:100%;min-height:48px;border:0;border-radius:10px;padding:
 .inicio section{margin-top:28px}#codigo{text-transform:uppercase;font-size:24px;font-weight:800;letter-spacing:.12em}
 #aviso{background:var(--one);color:#4a0f05;border-radius:10px;padding:12px 14px;margin-top:12px}#aviso b{display:block;font-size:22px}
 @media(max-width:420px){.adj{grid-template-columns:repeat(2,50px) 1fr repeat(2,50px)}#adjv{font-size:20px}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#abre-curso{min-height:44px;font-size:15px}
+#curso{position:fixed;inset:0 0 0 auto;width:min(460px,100%);max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--deep);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#curso::backdrop{background:#0009}#curso[open]{animation:entra .2s ease-out}@keyframes entra{from{transform:translateX(100%)}}
+.curso-topo{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--deep);border-bottom:1px solid #ffffff40}
+.curso-topo b{font-size:18px;font-weight:800}#curso button{background:var(--bg)}
+.curso-corpo{padding:20px 16px 40px}
+#licoes{list-style:none;margin:16px 0 0;padding:0}#licoes button{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;text-align:left;margin-bottom:8px;padding:12px 14px;line-height:1.25}
+#licoes small{color:var(--soft);font-weight:400}
+#curso h3{font-size:18px;font-weight:800;margin:22px 0 6px}#curso li{margin-bottom:6px}#curso article ul,#curso article ol{padding-left:22px;margin:0 0 12px}
+#curso table{width:100%;border-collapse:collapse;margin:0 0 12px}#curso th,#curso td{text-align:left;padding:8px 8px 8px 0;border-top:1px solid #ffffff40;vertical-align:top}#curso th{font-weight:800}
+.pratica{background:var(--bg);border-radius:10px;padding:14px;margin:18px 0}.pratica b{display:block;margin-bottom:4px}.pratica p:last-child{margin:0}
+#curso #bate{width:100%;min-height:88px;background:#fff;color:#8f1a0c;font-size:20px;font-weight:800;touch-action:manipulation}
+#achado{display:block;text-align:center;font-size:40px;font-weight:900;line-height:1.2;margin-top:10px;font-variant-numeric:tabular-nums}
+.passa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
 </style></head>
 <body data-tela="carregando" data-papel="" data-estado="conectando">
-<header class="top in"><h1>Metrônomo da banda</h1></header>
+<header class="top in"><h1>Metrônomo da banda</h1><button id="abre-curso" aria-haspopup="dialog">Mini-curso</button></header>
+
+<dialog id="curso" aria-labelledby="curso-titulo">
+<div class="curso-topo"><b id="curso-titulo">Mini-curso</b><button id="fecha-curso">Fechar</button></div>
+<div class="curso-corpo">
+<div id="indice"><h2>Tocar com metrônomo, do zero ao palco</h2>
+<p>Oito lições curtas. Se o clique estiver ligado, ele continua enquanto você lê.</p>
+<ol id="licoes"></ol></div>
+
+<article data-titulo="O que é o clique" hidden>
+<p>O metrônomo marca pulsos sempre com a mesma distância entre si. O <b>pulso</b> é aquilo que o seu pé bate quando você ouve uma música.</p>
+<p><b>BPM</b> quer dizer batidas por minuto. A 60 BPM, há uma batida por segundo. A 120, duas.</p>
+<h3>Para que serve</h3>
+<ul><li>Mostra onde você acelera ou atrasa sem perceber.</li><li>Faz a música sair no mesmo andamento no ensaio, na gravação e no palco.</li><li>Dá uma referência única para todos, em vez de cada um seguir o próprio relógio.</li></ul>
+<p>O metrônomo não tira o sentimento da música. Ele mostra onde está o tempo, e você escolhe como tocar em volta dele.</p>
+<div class="pratica"><b>Pratique</b><p>Com o clique a 80 BPM, bata palma junto por um minuto. Quando a palma encaixa bem, ela quase esconde o clique.</p></div>
+</article>
+
+<article data-titulo="Como a música define o BPM" hidden>
+<p>Não existe uma conta que dê o BPM certo. Quem compõe, canta ou produz escolhe o andamento que faz a música funcionar. O que costuma pesar:</p>
+<ul><li><b>A letra:</b> o cantor precisa conseguir dizer as palavras e respirar entre as frases.</li><li><b>O corpo:</b> música para dançar pede um pulso confortável para o movimento.</li><li><b>A emoção:</b> mais lento abre espaço, mais rápido traz urgência.</li><li><b>A parte mais difícil:</b> o riff ou a virada mais rápida precisa sair limpo.</li></ul>
+<h3>Faixas comuns</h3>
+<table><tr><th>Estilo</th><th>BPM aproximado</th></tr><tr><td>Balada</td><td>60 a 80</td></tr><tr><td>Reggae</td><td>65 a 90</td></tr><tr><td>Pop</td><td>95 a 130</td></tr><tr><td>Rock</td><td>100 a 145</td></tr><tr><td>House</td><td>118 a 130</td></tr><tr><td>Punk e metal rápido</td><td>160 ou mais</td></tr></table>
+<p>São pontos de partida, não regras. Todo estilo tem muitas exceções.</p>
+<h3>Descubra o BPM de uma música</h3>
+<p>Ponha a música para tocar em outro aparelho e toque no botão junto com o pulso, por uns 10 segundos.</p>
+<button id="bate">Toque no pulso</button><output id="achado">– BPM</output>
+<h3>Deu a metade ou o dobro?</h3>
+<p>É normal. Uma música pode ser contada a 70 ou a 140 e soar igual. Escolha a contagem em que a caixa da bateria cai nos tempos 2 e 4, o mais comum em pop e rock, e combine a mesma com a banda.</p>
+<div class="pratica"><b>Defina o BPM da sua música</b><p>Cante o refrão sem instrumento, do jeito que parece natural, e marque o pulso no botão. Teste também 4 BPM abaixo e 4 acima. Fique com o andamento em que a letra respira e a parte mais difícil sai limpa.</p></div>
+</article>
+
+<article data-titulo="Compasso e acento" hidden>
+<p>Os pulsos se agrupam em <b>compassos</b>. O primeiro tempo de cada grupo é o mais importante. Aqui no app ele tem um som mais agudo e a barra mais alta, que acende em amarelo.</p>
+<table><tr><th>Compasso</th><th>Conte</th><th>Onde aparece</th></tr><tr><td>4 tempos</td><td>1 2 3 4</td><td>Quase todo pop e rock</td></tr><tr><td>3 tempos</td><td>1 2 3</td><td>Valsa</td></tr><tr><td>2 tempos</td><td>1 2</td><td>Samba, baião, marcha</td></tr></table>
+<h3>E o 6 por 8?</h3>
+<p>Ele costuma ser sentido em dois pulsos, cada um dividido em três. No app, use 2 tempos com subdivisão em tercinas. Se for lento, 6 tempos também funciona, com o BPM três vezes maior.</p>
+<h3>Como achar o tempo 1</h3>
+<p>Escute onde o acorde muda, onde o baixo toca a nota mais firme e onde entra o prato no começo do refrão. Quase sempre é ali.</p>
+<div class="pratica"><b>Pratique</b><p>Ouça uma música conhecida e diga "um" em voz alta só no primeiro tempo de cada compasso.</p></div>
+</article>
+
+<article data-titulo="Subdivisão" hidden>
+<p>Subdividir é preencher o espaço entre dois pulsos. É o que mais ajuda a não correr em música lenta, porque o vazio entre os cliques fica menor.</p>
+<table><tr><th>No app</th><th>Notas por tempo</th><th>Fale</th></tr><tr><td>Colcheias</td><td>2</td><td>1 e 2 e</td></tr><tr><td>Tercinas</td><td>3</td><td>1 e a 2 e a</td></tr><tr><td>Semicolcheias</td><td>4</td><td>1 e e a 2 e e a</td></tr></table>
+<ul><li><b>Música lenta</b> (abaixo de 80): ligue as colcheias.</li><li><b>Balanço de blues ou shuffle:</b> tente as tercinas.</li><li><b>Música rápida:</b> deixe sem subdivisão. Clique demais cansa e atrapalha.</li></ul>
+<div class="pratica"><b>Pratique</b><p>A 60 BPM, bata o pé no pulso e fale "1 e 2 e 3 e 4 e". Depois só pense na contagem e continue batendo o pé.</p></div>
+</article>
+
+<article data-titulo="Treinar sozinho" hidden>
+<h3>Um treino de 10 minutos</h3>
+<ol><li><b>2 minutos:</b> uma nota só, junto com o clique.</li><li><b>5 minutos:</b> o trecho difícil, num andamento em que você acerta tudo.</li><li><b>3 minutos:</b> a música inteira, sem parar quando errar.</li></ol>
+<h3>Como subir a velocidade</h3>
+<p>Comece por volta de 70% do andamento final. Acertou três vezes seguidas? Suba 4 BPM. Errou duas? Desça 8. Velocidade vem de repetir certo.</p>
+<h3>Quando ficar fácil</h3>
+<p>Ajuste o clique para a metade do BPM e pense nele como os tempos 2 e 4. Uma música a 120 fica com o clique a 60. Você passa a sustentar o tempo, e o clique só confere.</p>
+<div class="pratica"><b>Grave-se</b><p>Grave um minuto com o celular de outra pessoa. Na gravação, é fácil ouvir se você chega antes ou depois do clique.</p></div>
+</article>
+
+<article data-titulo="O clique na banda" hidden>
+<h3>Quem comanda</h3>
+<p>Uma pessoa só. Em geral é o baterista, porque todos já seguem a bateria, ou quem dirige o ensaio. No app, é quem cria a sala.</p>
+<h3>Antes de cada música</h3>
+<ol><li>O líder diz o nome da música e ajusta BPM, tempos e subdivisão.</li><li>Todos confirmam que o fone está ligado. O líder vê isso na lista da banda.</li><li>O líder toca em Iniciar.</li><li>A banda ouve dois compassos de clique e entra junta no próximo tempo 1.</li></ol>
+<p>Combine sempre o mesmo número de compassos de espera. O baterista pode contar o segundo em voz alta: "1, 2, 3, 4".</p>
+<h3>Quem precisa ouvir</h3>
+<p>Baterista e baixista ganham mais com o clique, porque seguram a base. Se alguém se atrapalhar, pode silenciar o próprio fone e seguir a bateria.</p>
+<h3>Escute a banda também</h3>
+<p>Use um volume em que você ouve o clique e os outros. Volume alto por muito tempo faz mal à audição, e tocar olhando só para o clique deixa a banda dura.</p>
+</article>
+
+<article data-titulo="Do ensaio ao palco" hidden>
+<h3>Monte a lista da banda</h3>
+<p>Anote os números de cada música e leve para o show. Um exemplo:</p>
+<table><tr><th>Música</th><th>BPM</th><th>Tempos</th><th>Entrada</th></tr><tr><td>Abertura</td><td>124</td><td>4</td><td>2 compassos</td></tr><tr><td>Balada</td><td>72</td><td>4, colcheias</td><td>1 compasso</td></tr><tr><td>Valsa</td><td>96</td><td>3</td><td>2 compassos</td></tr></table>
+<h3>Se alguém se perder</h3>
+<ol><li>Não pare. Toque menos, ou só segure o acorde.</li><li>Ache o tempo 1 pela barra amarela ou pelo som agudo.</li><li>Volte a tocar no começo do próximo compasso.</li></ol>
+<p>Se a banda inteira se afastou do clique, o líder para o clique e a música segue sem ele. O público não percebe.</p>
+<h3>Quando não usar</h3>
+<p>Finais que vão ficando lentos, introduções livres e trechos só de voz pedem liberdade. Combine onde o clique para e quem dá a entrada seguinte.</p>
+<div class="pratica"><b>No próximo ensaio</b><p>Toquem uma música com o clique e, em seguida, a mesma sem ele. No fim, liguem o clique de novo para ver se ela acelerou.</p></div>
+</article>
+
+<article data-titulo="Problemas comuns" hidden>
+<h3>"Eu sempre corro nas viradas"</h3><p>Ligue a subdivisão e toque a virada devagar, contando em voz alta.</p>
+<h3>"O refrão acelera"</h3><p>É a empolgação. Tocar mais forte não é tocar mais rápido: treinem a passagem do verso para o refrão com o clique.</p>
+<h3>"O clique some quando eu toco"</h3><p>Pode ser bom sinal: você está bem em cima dele. Se não for, aumente um pouco o volume ou use um fone que vede melhor.</p>
+<h3>"O clique deixa a música sem vida"</h3><p>Varie a força das notas, não o andamento. Com prática, dá para tocar um pouco antes ou depois do clique de propósito.</p>
+<h3>"Meu clique soa diferente do clique do líder"</h3><p>Use fone com fio. Se continuar, feche este menu e acerte em "Ajuste do seu fone".</p>
+<h3>"A banda não concorda no BPM"</h3><p>Gravem a música em dois andamentos e ouçam no dia seguinte. A resposta costuma ficar clara.</p>
+</article>
+
+<div class="passa" hidden><button id="volta-licao">Todas as lições</button><button id="proxima-licao">Próxima</button></div>
+</div>
+</dialog>
 
 <main class="inicio">
 <div id="aviso" role="alert" hidden></div>
@@ -107,4 +216,5 @@ input[type=text]{width:100%;min-height:48px;border:0;border-radius:10px;padding:
 <li>Mantenha a página aberta e a tela acesa.</li></ul></section>
 <script src="qrcode.js"></script>
 <script type="module" src="app.js"></script>
+<script type="module" src="curso.js"></script>
 </body></html>
