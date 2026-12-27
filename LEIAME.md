@@ -33,10 +33,10 @@ e cerca de 28 horas de salas abertas. Se passar disso, o app para até as 21h de
 2. No terminal, nesta pasta, rode `npm install`.
 3. Rode `npx wrangler login`. O navegador abre: clique em **Allow**.
 4. Rode `npm run publicar`. Na primeira vez ele pede para escolher um nome `algo.workers.dev`; escolha e confirme.
-5. No fim aparece o endereço, parecido com `https://metronomo-da-banda.algo.workers.dev`. Ele já tem `https`.
+5. No fim aparece o endereço, parecido com `https://metronomo.algo.workers.dev`. Ele já tem `https`.
    Na primeira publicação, pode levar alguns minutos para abrir.
 6. Confira o relógio do servidor de verdade (30 segundos):
-   `npm run medir -- https://metronomo-da-banda.algo.workers.dev`
+   `npm run medir -- https://metronomo.algo.workers.dev`
    Deve terminar com `OK`.
 7. O **líder** abre esse endereço, toca em **Criar sala** e depois em **Compartilhar link**.
 
