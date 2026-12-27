@@ -1,0 +1,15 @@
+{
+  "name": "metronomo-da-banda",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 0.0.0.0 --port 8787",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec tests/*.test.mjs",
+    "medir": "node tests/medir-relogio.mjs",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "wrangler": "^4.172.1"
+  }
+}
