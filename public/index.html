@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metrônomo da banda</title>
+<meta name="theme-color" content="#c02a18">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c02a18,#34100b);--deep:light-dark(#8f1a0c,#1f0805);--ink:#fff;--soft:#ffe3dc;--hit:#fff;--one:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+main,.in{max-width:760px;margin:auto;padding:0 16px}
+h1{font-size:18px;font-weight:800;margin:0}h2{font-size:24px;font-weight:800;line-height:1.1;margin:0 0 12px}p{margin:0 0 12px}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:48px;border:0;border-radius:10px;background:var(--deep);padding:0 16px;font-weight:700;cursor:pointer}
+button:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}
+select option{background:#8f1a0c;color:#fff}
+:focus-visible{outline:3px solid var(--one);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:#fff;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body:not([data-tela=sala]) .sala,body:not([data-tela=inicio]) .inicio,body:not([data-papel=lider]) .lider,body:not([data-papel=musico]) .musico{display:none!important}
+.top{padding:14px 16px 4px}
+#estado{min-height:78px;margin-top:4px}
+#estado b{display:block;font-size:24px;font-weight:800;line-height:1.15}
+#estado span{color:var(--soft)}
+body[data-estado=caiu] #estado,body[data-estado=sem-fone] #estado{background:var(--one);color:#4a0f05;border-radius:10px;padding:10px 14px}
+body[data-estado=caiu] #estado span,body[data-estado=sem-fone] #estado span{color:inherit}
+#bars{display:flex;gap:6px;height:clamp(150px,27vh,260px);align-items:flex-end;margin-top:10px}
+#bars i{flex:1;height:78%;background:var(--deep);border-radius:8px}
+#bars i:first-child{height:100%}#bars i.on{background:var(--hit)}#bars i:first-child.on{background:var(--one)}
+.tempo{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center;margin-top:14px}
+.tempo button{height:64px;font-size:32px;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#bpm{font-size:clamp(84px,25vw,150px);font-weight:900;font-stretch:115%;line-height:.95;font-variant-numeric:tabular-nums}
+.tempo small{font-size:14px;color:var(--soft)}
+[data-papel=musico] .tempo{display:block}
+::placeholder{color:var(--soft);opacity:.7}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.row label{font-size:14px;color:var(--soft)}.row select{width:100%;padding:0 10px}.row button{align-self:end;padding:0 6px;touch-action:manipulation}
+.grande{width:100%;min-height:72px;margin-top:14px;background:#fff;color:#8f1a0c;font-size:22px;font-weight:800}
+#fone.ligado,[data-papel=lider] #fone{background:var(--deep);color:#fff}
+[data-papel=lider] #fone{min-height:52px;font-size:17px;margin-top:8px}
+[data-papel=lider][data-estado=sem-fone] #fone{background:#fff;color:#8f1a0c}
+.nota{margin:12px 0 0;color:var(--soft)}
+.band{background:var(--deep);margin-top:28px;padding:28px 0}.band button,.band input[type=text]{background:var(--bg)}
+input[type=text]{width:100%;min-height:48px;border:0;border-radius:10px;padding:0 14px;background:var(--deep)}
+#inv{margin-bottom:32px}#qr{width:200px;background:#fff;border-radius:10px;padding:12px;margin-bottom:12px}#qr svg{display:block;width:100%;height:auto}
+#url{overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.band #share{background:#fff;color:#8f1a0c}
+#list{list-style:none;margin:14px 0 0;padding:0}#list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #ffffff40}
+#list b{overflow-wrap:anywhere}#list span{color:var(--soft);text-align:right}
+.adj{display:grid;grid-template-columns:repeat(2,64px) 1fr repeat(2,64px);gap:6px;align-items:center;text-align:center}
+.adj button{padding:0}#adjv{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.tips{padding-block:28px 40px}.tips li{margin-bottom:8px}.tips ul{padding-left:20px;margin:0}
+.inicio section{margin-top:28px}#codigo{text-transform:uppercase;font-size:24px;font-weight:800;letter-spacing:.12em}
+#aviso{background:var(--one);color:#4a0f05;border-radius:10px;padding:12px 14px;margin-top:12px}#aviso b{display:block;font-size:22px}
+@media(max-width:420px){.adj{grid-template-columns:repeat(2,50px) 1fr repeat(2,50px)}#adjv{font-size:20px}}
+</style></head>
+<body data-tela="carregando" data-papel="" data-estado="conectando">
+<header class="top in"><h1>Metrônomo da banda</h1></header>
+
+<main class="inicio">
+<div id="aviso" role="alert" hidden></div>
+<section><h2>Vou comandar o clique</h2>
+<p>Crie a sala e mande o link para a banda.</p>
+<button id="criar" class="grande">Criar sala</button></section>
+<section><h2>Sou músico</h2>
+<p>Abra o link que o líder mandou ou digite o código da sala.</p>
+<form id="entrar"><label for="codigo">Código da sala</label>
+<input id="codigo" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<button class="grande">Entrar na sala</button></form></section>
+</main>
+
+<main class="sala">
+<div id="estado" role="status"><b></b><span></span></div>
+<div id="bars" aria-hidden="true"></div>
+<div class="tempo"><button id="less" class="lider" aria-label="Diminuir 1 BPM">−</button><div style="grid-column:2"><div id="bpm">100</div><small>batidas por minuto</small></div><button id="more" class="lider" aria-label="Aumentar 1 BPM">+</button></div>
+<input id="speed" class="lider" type="range" min="30" max="300" value="100" aria-label="Andamento">
+<div class="row lider">
+<label>Tempos<select id="num"></select></label>
+<label>Subdivisão<select id="sub"><option value="1">Nenhuma</option><option value="2">Colcheias</option><option value="3">Tercinas</option><option value="4">Semicolcheias</option></select></label>
+<button id="tap">Marcar tempo</button></div>
+<button id="go" class="lider grande">Iniciar</button>
+<button id="fone" class="grande">Ligar meu fone</button>
+<p class="nota">Use fone com fio. Bluetooth atrasa o som.</p>
+</main>
+<section class="band sala"><div class="in">
+<div class="lider" id="inv"><h2>Chame a banda</h2>
+<p>Quem abrir o link ouve o seu clique. Só você inicia, para e muda o andamento.</p>
+<div id="qr" role="img" aria-label="QR code do link da banda"></div>
+<p id="url"></p>
+<div class="two"><button id="share">Compartilhar link</button><button id="copy">Copiar link</button></div></div>
+<h2>Quem está na banda</h2>
+<label for="name">Seu nome ou instrumento</label>
+<input id="name" type="text" maxlength="24" placeholder="Ex.: Baixo" autocomplete="off">
+<ul id="list"></ul>
+<button id="sair" class="lider" style="margin-top:20px">Trocar de sala</button></div></section>
+<section class="in sala" style="padding-top:28px">
+<h2>Ajuste do seu fone</h2>
+<p>Com o clique tocando, ponha no ouvido um lado do seu fone e um lado do fone do líder. Se o seu soar atrasado, adiante até os dois virarem um só. O valor fica salvo neste celular.</p>
+<div class="adj"><button data-a="-10" aria-label="Atrasar 10 ms">−10</button><button data-a="-1" aria-label="Atrasar 1 ms">−1</button><output id="adjv">0 ms</output><button data-a="1" aria-label="Adiantar 1 ms">+1</button><button data-a="10" aria-label="Adiantar 10 ms">+10</button></div>
+<label for="vol" style="display:block;margin-top:16px">Volume do clique</label><input id="vol" type="range" min="0" max="100" value="80">
+</section>
+<section class="in tips sala"><h2>Para ficar bem junto</h2><ul>
+<li>Prefira fone com fio. O Bluetooth atrasa bastante o som, e o atraso pode mudar quando ele reconecta: refaça o ajuste.</li>
+<li>Cada um pode usar a própria internet, Wi-Fi ou 4G. Não precisa ser a mesma rede.</li>
+<li>Mantenha a página aberta e a tela acesa.</li></ul></section>
+<script src="qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>
